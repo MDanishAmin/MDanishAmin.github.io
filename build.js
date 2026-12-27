@@ -32,8 +32,8 @@ function head(title,description,url,data,prefix=''){
 <script type="application/ld+json">${json}</script>`;
 }
 const social=[['GitHub',site.github],['LinkedIn',site.linkedin]].filter(([,u])=>u).map(([label,u])=>`<a href="${safe(u)}">${label} →</a>`).join('');
-const logo=fs.readFileSync('assets/mda.svg','utf8').trim();
-const tokens={logo,profile:JSON.stringify(site).replaceAll('<','\\u003c'),social,email:esc(site.email),roles:esc(JSON.stringify(site.roles)),hidden:site.availability?'':'hidden'};
+const version=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,12);
+const tokens={cssVersion:version("style.css"),jsVersion:version("app.js"),profile:JSON.stringify(site).replaceAll('<','\\u003c'),social,email:esc(site.email),roles:esc(JSON.stringify(site.roles)),hidden:site.availability?'':'hidden'};
 const text={...site,role:site.roles[0],location:site.contact,email:site.email+' →'};
 let html=fs.readFileSync('home.html','utf8')
  .replace(/<title>[\s\S]*?<meta name="description"[^>]+>/,()=>head(site.name+' | '+site.roles[0],site.roles[0]+'. '+site.contact,base,{'@type':'ProfilePage',url:base,mainEntity:person}))
