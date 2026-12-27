@@ -19,17 +19,21 @@ function head(title,description,url,data,prefix=''){
  return `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="${prefix}assets/favicon.svg">
+<link rel="icon" href="${prefix}assets/mda-icon.svg">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${base}assets/share.png">
+<meta property="og:image" content="${base}assets/mda-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)} | ${esc(site.roles[0])}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json}</script>`;
 }
 const social=[['GitHub',site.github],['LinkedIn',site.linkedin]].filter(([,u])=>u).map(([label,u])=>`<a href="${safe(u)}">${label} →</a>`).join('');
-const tokens={profile:JSON.stringify(site).replaceAll('<','\\u003c'),social,email:esc(site.email),roles:esc(JSON.stringify(site.roles)),hidden:site.availability?'':'hidden'};
+const logo=fs.readFileSync('assets/mda.svg','utf8').trim();
+const tokens={logo,profile:JSON.stringify(site).replaceAll('<','\\u003c'),social,email:esc(site.email),roles:esc(JSON.stringify(site.roles)),hidden:site.availability?'':'hidden'};
 const text={...site,role:site.roles[0],location:site.contact,email:site.email+' →'};
 let html=fs.readFileSync('home.html','utf8')
  .replace(/<title>[\s\S]*?<meta name="description"[^>]+>/,()=>head(site.name+' | '+site.roles[0],site.roles[0]+'. '+site.contact,base,{'@type':'ProfilePage',url:base,mainEntity:person}))
