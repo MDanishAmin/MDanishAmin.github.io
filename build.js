@@ -56,6 +56,8 @@ for(const p of site.projects){
  ${p.link?'<a href="'+safe(p.link)+'">View project →</a>':''}</section>
  <p>Next project</p><a class="btn gold" href="../${next.slug}/index.html">${esc(next.title)} →</a></main></body></html>`);
 }
+const {key} = require('./indexnow');
+write(key + '.txt', key);
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>');
 console.log('Built',urls.length,'static pages');

@@ -28,5 +28,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - name: Identify changed portfolio pages
+        id: changes
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node indexnow.js prepare
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow
+        if: steps.changes.outcome == 'success' && steps.deploy.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node indexnow.js notify
