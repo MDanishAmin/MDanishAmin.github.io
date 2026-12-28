@@ -10,13 +10,14 @@ header{border-bottom:1px solid var(--line);position:relative;z-index:2;backgroun
 .bar,.row,nav,.head,summary{display:flex;align-items:center;gap:16px}
 .bar,.head{justify-content:space-between}
 .bar{height:84px}
-.brand{display:flex;align-items:center;gap:9px}
-#brand{font-size:22px;font-weight:750;letter-spacing:-.045em;color:var(--accent);white-space:nowrap}
+.brand{display:flex;align-items:center;gap:4px}
+#launch img{width:30px;height:30px}
+#brand{font-size:32px;font-weight:750;line-height:1;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
 #brand:hover{text-decoration:underline;text-underline-offset:5px}
 #launch{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;color:var(--accent);border-radius:6px}
 #launch .prompt{font:700 24px/1 monospace}
 #launch:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media(max-width:650px){.brand,#launch{gap:5px}#launch img{width:36px;height:36px}#launch .prompt{font-size:19px}#brand{font-size:17px}header .bar{gap:6px}}
+@media(max-width:650px){#launch{gap:7px}#launch img{width:22px;height:22px}#launch .prompt{font-size:19px}#brand{font-size:23px}header .bar{gap:6px}}
 nav,.social{gap:30px;color:var(--muted);font-size:14px;font-weight:600}
 #theme,#menu{font-size:22px;width:38px}
 #menu{display:none}
@@ -89,7 +90,7 @@ footer .social{margin-bottom:34px}
   #cards,#tools,#certs{display:flex;flex-direction:column}
   section,footer{padding:46px 0}article{padding:21px}summary{gap:5px;font-size:14px}summary code{white-space:nowrap;font-size:12px}
 }
-@media(max-width:410px){header .bar .btn{display:none}}
+@media(max-width:440px){header .bar .btn{display:none}}
 @media(max-width:370px){.typing{font-size:5.1vw}.hero .btn{font-size:12px;padding:9px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #pause {font-size:12px; color:var(--muted); margin-top:12px; padding:6px 12px}
@@ -140,4 +141,4 @@ dialog button{color:#dfbb70}
 @media(max-width:650px){#name{font-size:12vw}} .network:not(.inview) *{animation-play-state:paused!important}
 
 .mobile-contact{display:none}
-@media(max-width:410px){.mobile-contact{display:block}}
+@media(max-width:440px){.mobile-contact{display:block}}
